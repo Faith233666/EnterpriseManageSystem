@@ -1,5 +1,6 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import type { Request, Response } from 'express';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -7,6 +8,13 @@ async function bootstrap() {
 
   // 统一 API 前缀
   app.setGlobalPrefix('api');
+
+  // Render HTTP 健康检查不经过 Nest 全局鉴权守卫。
+  app.getHttpAdapter()
+    .getInstance()
+    .get('/healthz', (_request: Request, response: Response) => {
+      response.status(200).json({ status: 'ok' });
+    });
 
   // 全局参数校验
   app.useGlobalPipes(
@@ -35,8 +43,15 @@ async function bootstrap() {
 
   const port = process.env.PORT ? Number(process.env.PORT) : 3000;
   await app.listen(port, '0.0.0.0');
+  const address = app.getHttpServer().address();
+  const boundAddress =
+    typeof address === 'string'
+      ? address
+      : address
+        ? `${address.address}:${address.port}`
+        : 'unknown';
   // eslint-disable-next-line no-console
-  console.log(`🚀 Backend running at http://localhost:${port}/api`);
+  console.log(`🚀 Backend listening on ${boundAddress}; API prefix: /api`);
 }
 
 bootstrap();

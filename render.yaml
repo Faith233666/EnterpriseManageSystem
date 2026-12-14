@@ -7,6 +7,7 @@ services:
     rootDir: backend
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start:prod
+    healthCheckPath: /healthz
     envVars:
       - key: NODE_ENV
         value: production
@@ -27,7 +28,7 @@ services:
       - key: JWT_EXPIRES_IN
         value: 7d
       - key: CORS_ORIGIN
-        sync: false
+        value: https://enterprise-manage-web.onrender.com
 
   - type: web
     name: enterprise-manage-web
