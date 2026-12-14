@@ -15,7 +15,8 @@ export interface RequestConfig extends AxiosRequestConfig {
 
 const service: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
-  timeout: 30000,
+  // 免费托管服务休眠后首次请求可能需要较长时间唤醒。
+  timeout: 90000,
   headers: { 'Content-Type': 'application/json;charset=UTF-8' },
 })
 

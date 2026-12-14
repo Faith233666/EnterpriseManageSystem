@@ -80,6 +80,14 @@ npm run dev
 - 用户名：`admin`
 - 密码：`admin123`
 
+## 免费线上演示
+
+仓库根目录的 `render.yaml` 可在 Render 创建免费 API 与静态前端；数据库使用 TiDB Cloud Starter 的 MySQL 兼容免费额度。Render 免费 API 空闲后会休眠，首次打开或登录时可能需要等待唤醒。TiDB 达到免费额度后会暂停新连接，不会自动扩容计费。
+
+首次部署需要先在 TiDB Cloud Starter 创建 MySQL 兼容实例，再通过 Render Blueprint 部署本仓库。将 TiDB 的连接主机、用户名、密码填入 Render 提示；数据库名使用 `enterprise_manage`。然后在 Blueprint 提示中将 `CORS_ORIGIN` 设为前端 Render 域名，将 `VITE_API_BASE_URL` 设为后端 Render 域名并追加 `/api`。若 Render 给服务分配了不同域名，请按控制台显示值填写。
+
+部署后，在 TiDB SQL 编辑器中依次执行 `sql/rbac_schema.sql`、`sql/member_schema.sql`、`sql/booking_schema.sql` 和 `sql/report_schema.sql`。演示登录账号为 `admin`，首次部署密码为 `admin123`；请登录后立即修改密码，不要在此演示环境存放真实业务数据。
+
 ## 模块说明
 
 1. **系统架构与规范** — 见 `docs/architecture.md`

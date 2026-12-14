@@ -35,6 +35,10 @@ import { ReportModule } from './modules/report/report.module';
         username: config.get<string>('DB_USERNAME', 'root'),
         password: config.get<string>('DB_PASSWORD', 'root'),
         database: config.get<string>('DB_DATABASE', 'enterprise_manage'),
+        ssl:
+          config.get<string>('DB_SSL', 'false').toLowerCase() === 'true'
+            ? { rejectUnauthorized: true }
+            : undefined,
         entities: [
           SysUser,
           SysRole,
