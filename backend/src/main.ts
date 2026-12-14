@@ -18,14 +18,23 @@ async function bootstrap() {
     }),
   );
 
-  // CORS（开发环境放行前端 Vite 端口）
+  const configuredOrigins = (process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  // CORS（本地开发地址 + 线上前端地址）
   app.enableCors({
-    origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: [
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      ...configuredOrigins,
+    ],
     credentials: true,
   });
 
   const port = process.env.PORT ? Number(process.env.PORT) : 3000;
-  await app.listen(port);
+  await app.listen(port, '0.0.0.0');
   // eslint-disable-next-line no-console
   console.log(`🚀 Backend running at http://localhost:${port}/api`);
 }

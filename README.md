@@ -86,3 +86,13 @@ npm run dev
 2. **RBAC 权限与建表** — 见 `sql/rbac_schema.sql`
 3. **前端核心底座** — Axios / 动态路由 / `v-permission`
 4. **用户管理闭环** — 分页查询、增删改、状态切换
+
+## Railway 部署
+
+项目可在 Railway 中创建三个服务：
+
+1. MySQL 数据库服务。
+2. 后端服务，根目录设置为 `backend`。
+3. 前端服务，根目录设置为 `frontend`。
+
+后端需要配置 `DB_HOST`、`DB_PORT`、`DB_USERNAME`、`DB_PASSWORD`、`DB_DATABASE`、`JWT_SECRET`、`JWT_EXPIRES_IN` 和 `CORS_ORIGIN`。前端需要配置 `VITE_API_BASE_URL`，值为后端公开域名加 `/api`。
