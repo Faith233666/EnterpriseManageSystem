@@ -32,7 +32,6 @@ services:
   - type: web
     name: enterprise-manage-web
     runtime: static
-    region: singapore
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
